@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐧 Arch Linux Lab
+# Arch Linux Lab
 
 **Laboratorio personal de ciberseguridad construido desde cero, documentando cada acierto y cada error.**
 
@@ -13,15 +13,15 @@
 
 ---
 
-## 🎯 ¿De qué va esto?
+## ¿De qué va esto?
 
 Soy estudiante de Ingeniería en Sistemas Computacionales y quiero dedicarme a la ciberseguridad, con la mira puesta en **Blue Team / SOC**. En lugar de seguir un roadmap en abstracto, armé un laboratorio real sobre Arch Linux y lo uso como infraestructura para cada bloque del plan de estudios.
 
 La regla del proyecto: **nada de atajos**. Sin distros preconfiguradas, sin copiar y pegar sin entender. Se investiga en la Arch Wiki, se rompe, se arregla y se documenta.
 
-## 🗺️ Roadmap
+## Roadmap
 
-### Fase 0 — Construir la base ✅
+### Fase 0 — Construir la base (completada)
 
 | Módulo | Tema | Qué se logró |
 |:--:|---|---|
@@ -34,7 +34,7 @@ La regla del proyecto: **nada de atajos**. Sin distros preconfiguradas, sin copi
 | 07 | Bases de datos | PostgreSQL y MariaDB en contenedores con persistencia |
 | 08 | Virtualización | QEMU/KVM + libvirt + virt-manager |
 
-### 🏁 Proyecto final de la Fase 0: VPN + ofuscación en un VPS
+### Proyecto final de la Fase 0: VPN + ofuscación en un VPS
 
 Un servidor en Oracle Cloud (ARM) con túnel **WireGuard**, comparado contra capas de ofuscación para ver, con capturas de tráfico, qué ve realmente un observador externo.
 
@@ -50,7 +50,7 @@ Un servidor en Oracle Cloud (ARM) con túnel **WireGuard**, comparado contra cap
 - **Fase 2** · Tour de especialidades: ofensivo, defensivo y cloud
 - **Fase 3** · Especialización y certificación (BTL1 / GCIH)
 
-## 📓 Diario del laboratorio
+## Diario del laboratorio
 
 Todo lo que pasó, incluyendo lo que salió mal, está en [`diario/`](diario/):
 
@@ -66,18 +66,18 @@ Todo lo que pasó, incluyendo lo que salió mal, está en [`diario/`](diario/):
 | [`diario_2026-09-23_wireguard.md`](diario/diario_2026-09-23_wireguard.md) | WireGuard de punta a punta |
 | [`lab_arch_vpn_ofuscacion.txt`](diario/lab_arch_vpn_ofuscacion.txt) | Plan del laboratorio VPN + ofuscación |
 
-## 🧠 Principios
+## Principios
 
 - **Mínimo privilegio:** Podman rootless antes que Docker, tokens con el alcance justo, `nftables` en *default drop*.
 - **Llaves, no contraseñas:** SSH solo con ed25519.
 - **Documentar los errores:** el diario de errores es parte del entregable, no un extra.
 - **Entender antes de copiar:** cada comando se investiga antes de ejecutarse.
 
-## 🛠️ Stack
+## Stack
 
 `Arch Linux` · `Bash` · `KDE Plasma` · `systemd-boot` · `nftables` · `fail2ban` · `OpenSSH` · `Podman` · `PostgreSQL` · `MariaDB` · `QEMU/KVM` · `libvirt` · `WireGuard` · `Xray` · `tcpdump` · `tshark` · `Git`
 
-## 📌 Notas
+## Notas
 
 - Es un laboratorio de aprendizaje: las configuraciones están pensadas para entender, no como receta de producción.
 
