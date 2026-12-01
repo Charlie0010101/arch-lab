@@ -94,7 +94,7 @@ ssh-keygen -p -f ~/.ssh/id_ed25519
 
 ### 6. Hardening de `sshd_config` — Error de sintaxis
 
-**Cambios buscados:** cambiar puerto a <PUERTO_SSH>, `PermitRootLogin no`, `PasswordAuthentication no`.
+**Cambios buscados:** cambiar puerto a `<PUERTO_SSH>`, `PermitRootLogin no`, `PasswordAuthentication no`.
 
 **Error 1 — Servicio no reiniciaba:**
 ```
@@ -140,13 +140,13 @@ Login confirmado solo por llave (con prompt de passphrase local, no de password 
 **Completado:**
 - Arch reinstalado vía `archinstall` + KDE Plasma (decisión tomada, pendiente ejecución confirmada en sesión)
 - Repos de GitHub reorganizados (`dotfiles`, `Scripts`)
-- SSH instalado, endurecido: puerto <PUERTO_SSH>, sin root, sin password auth, llave con passphrase
+- SSH instalado, endurecido: puerto `<PUERTO_SSH>`, sin root, sin password auth, llave con passphrase
 
 **Pendiente para continuar (Módulo 05, parte 2):**
 - Configurar firewall con `nftables`:
   - Ubicar archivo de configuración principal y entender tablas/cadenas/reglas
   - Política default `drop` en entrada
-  - Permitir SSH en puerto <PUERTO_SSH> explícitamente
+  - Permitir SSH en puerto `<PUERTO_SSH>` explícitamente
   - Permitir loopback y conexiones establecidas
   - Dejar salida abierta
 

@@ -56,7 +56,7 @@ Al borrar el archivo, git volvió a pedir usuario/token, se ingresó el token nu
 ```
 tcp dport ssh accept comment "allow sshd"
 ```
-La palabra clave `ssh` en `nftables` resuelve al puerto 22 (vía `/etc/services`), pero el `sshd` de esta máquina ya corre en el puerto <PUERTO_SSH> (cambiado en la sesión anterior). La regla original habría dejado el puerto <PUERTO_SSH> sin abrir en el firewall.
+La palabra clave `ssh` en `nftables` resuelve al puerto 22 (vía `/etc/services`), pero el `sshd` de esta máquina ya corre en el puerto `<PUERTO_SSH>` (cambiado en la sesión anterior). La regla original habría dejado el puerto `<PUERTO_SSH>` sin abrir en el firewall.
 
 **Resolución:**
 ```
@@ -132,8 +132,8 @@ Status for the jail: sshd
 
 ### Estado al cierre de la sesión — Módulo 05 completo
 
-- SSH: puerto <PUERTO_SSH>, sin root, sin password auth, solo llave ed25519 con passphrase.
-- Firewall (`nftables`): política `drop` por default, solo tráfico esencial permitido (loopback, conexiones establecidas, ICMP, SSH en <PUERTO_SSH>).
+- SSH: puerto `<PUERTO_SSH>`, sin root, sin password auth, solo llave ed25519 con passphrase.
+- Firewall (`nftables`): política `drop` por default, solo tráfico esencial permitido (loopback, conexiones establecidas, ICMP, SSH en `<PUERTO_SSH>`).
 - `fail2ban`: jail `sshd` activa y monitoreando el journal de `sshd.service` correctamente.
 - Repo `arch-lab` creado y en uso para versionar los diarios de sesión.
 - Token de GitHub regenerado con scope mínimo (`repo`).
