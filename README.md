@@ -79,7 +79,6 @@ Todo lo que pasó, incluyendo lo que salió mal, está en [`diario/`](diario/):
 
 ## 📌 Notas
 
-- Las IPs, puertos y llaves reales no se publican; los diarios usan valores genéricos.
 - Es un laboratorio de aprendizaje: las configuraciones están pensadas para entender, no como receta de producción.
 
 ---

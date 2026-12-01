@@ -25,7 +25,7 @@ Implementar WireGuard de extremo a extremo: llaves, configuración de servidor y
 - Transferencia de la llave privada del cliente al equipo cliente vía `scp`, con paso intermedio obligatorio porque el usuario SSH permitido no es root (`AllowUsers` en `sshd_config`): copiar a `/tmp` con el dueño correcto, transferir, y `shred -u` en ambas copias del servidor tras confirmar que llegó bien.
 
 ### 3. Configuración del servidor (`/etc/wireguard/wg0.conf`)
-- `Address`, `ListenPort` (UDP, puerto personalizado — ver nota de privacidad), bloque `[Peer]` con la llave pública del cliente y `AllowedIPs` como IP única (`/32`) — significado de ACL + ruta hacia ese peer específico.
+- `Address`, `ListenPort` (UDP, puerto personalizado), bloque `[Peer]` con la llave pública del cliente y `AllowedIPs` como IP única (`/32`) — significado de ACL + ruta hacia ese peer específico.
 - `PostUp`/`PostDown` con reglas nftables para MASQUERADE (tabla `nat`, cadena `postrouting`).
 - Validado con `wg-quick strip wg0` antes de levantar.
 - Interfaz levantada con `wg-quick up wg0` sin errores; confirmado con `wg show`, `ip addr show wg0`, y `nft list ruleset`.
@@ -61,8 +61,3 @@ El handshake funcionaba, pero verificar la IP pública real mostraba que el trá
 - **Kill switch en nftables**: si el túnel se cae inesperadamente, bloquear todo el tráfico en vez de caer de vuelta a la red local sin protección.
 - Después del kill switch: arrancar Fase 2 del lab (Shadowsocks + posible plugin de ofuscación) para comparar tráfico con/sin ofuscación ante inspección de paquetes.
 - Evaluar agregar un segundo peer (celular) una vez que el kill switch esté probado — requiere su propio par de llaves y su propia entrada `[Peer]`.
-
----
-
-## Nota de privacidad
-La IP pública del VPS, el puerto UDP de WireGuard, la ubicación real, el ISP y el nombre del controlador de red local se omiten deliberadamente de este diario para no dejar esos datos en texto plano en el repositorio.

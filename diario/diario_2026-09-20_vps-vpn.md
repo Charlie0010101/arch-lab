@@ -22,7 +22,7 @@ Cerrar la Fase 0 del lab VPN (hardening del VPS) y avanzar en la Fase 1 (WireGua
 - La sesión SSH activa seguía funcionando porque ya era una conexión establecida, pero cualquier conexión nueva se habría colgado sin respuesta.
 - Se agregó la regla `ufw allow OpenSSH` a tiempo, verificando con una segunda terminal antes de confiar en el cambio.
 
-### 3. Cambio de puerto SSH (22 → puerto personalizado, ver nota de privacidad)
+### 3. Cambio de puerto SSH (22 → `<PUERTO_SSH>`)
 Checklist de las **cinco capas** que había que sincronizar:
 1. `sshd_config` (`Port`)
 2. `ssh.socket` (vía el generador automático de systemd, `sshd-socket-generator`)
@@ -65,8 +65,3 @@ Se investigó y se afianzó con preguntas dirigidas:
 - Armar `wg0.conf` completo (túnel completo, `PostUp`/`PostDown` con nftables).
 - Levantar la interfaz, conectar un cliente, y correr la prueba básica de fuga de DNS/IP (Fase 3 del documento del lab).
 - Fase 2 (Shadowsocks) queda para más adelante, no se tocó hoy.
-
----
-
-## Nota de privacidad
-La IP pública del VPS y el número de puerto SSH configurado se omiten deliberadamente de este diario (reemplazados por referencias genéricas) para no dejar esos datos en texto plano en el repositorio.

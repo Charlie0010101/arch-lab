@@ -56,11 +56,11 @@ Al borrar el archivo, git volvió a pedir usuario/token, se ingresó el token nu
 ```
 tcp dport ssh accept comment "allow sshd"
 ```
-La palabra clave `ssh` en `nftables` resuelve al puerto 22 (vía `/etc/services`), pero el `sshd` de esta máquina ya corre en el puerto 2222 (cambiado en la sesión anterior). La regla original habría dejado el puerto 2222 sin abrir en el firewall.
+La palabra clave `ssh` en `nftables` resuelve al puerto 22 (vía `/etc/services`), pero el `sshd` de esta máquina ya corre en el puerto <PUERTO_SSH> (cambiado en la sesión anterior). La regla original habría dejado el puerto <PUERTO_SSH> sin abrir en el firewall.
 
 **Resolución:**
 ```
-tcp dport 2222 accept comment "allow sshd"
+tcp dport <PUERTO_SSH> accept comment "allow sshd"
 ```
 
 **Proceso de validación y activación (sin errores tras la corrección):**
@@ -70,7 +70,7 @@ sudo systemctl enable --now nftables.service
 sudo nft list ruleset                   # confirmación de reglas cargadas
 ```
 
-**Verificación de que el firewall no bloqueó el propio acceso:** se probó `ssh iusearch@127.0.0.1 -p 2222` en la misma sesión antes de cerrar la terminal original — conexión exitosa.
+**Verificación de que el firewall no bloqueó el propio acceso:** se probó `ssh iusearch@127.0.0.1 -p <PUERTO_SSH>` en la misma sesión antes de cerrar la terminal original — conexión exitosa.
 
 **Discusión conceptual:** Se aclaró que "fácil de configurar" no equivale a "firewall robusto" — el template es una base mínima (bloquea puertos no autorizados) pero no filtra por origen, no tiene rate-limiting agresivo, ni distingue tráfico de confianza. La siguiente capa de defensa relevante era `fail2ban`.
 
@@ -88,7 +88,7 @@ Contenido problemático:
 ```
 [sshd]
 enable = true
-port    = 2222
+port    = <PUERTO_SSH>
 ```
 
 **Diagnóstico:**
@@ -102,7 +102,7 @@ El dry-run (`fail2ban-client -d`) y la validación de sintaxis (`fail2ban-client
 ```
 [sshd]
 enabled = true
-port    = 2222
+port    = <PUERTO_SSH>
 logpath = %(sshd_log)s
 backend = %(sshd_backend)s
 ```
@@ -132,8 +132,8 @@ Status for the jail: sshd
 
 ### Estado al cierre de la sesión — Módulo 05 completo
 
-- SSH: puerto 2222, sin root, sin password auth, solo llave ed25519 con passphrase.
-- Firewall (`nftables`): política `drop` por default, solo tráfico esencial permitido (loopback, conexiones establecidas, ICMP, SSH en 2222).
+- SSH: puerto <PUERTO_SSH>, sin root, sin password auth, solo llave ed25519 con passphrase.
+- Firewall (`nftables`): política `drop` por default, solo tráfico esencial permitido (loopback, conexiones establecidas, ICMP, SSH en <PUERTO_SSH>).
 - `fail2ban`: jail `sshd` activa y monitoreando el journal de `sshd.service` correctamente.
 - Repo `arch-lab` creado y en uso para versionar los diarios de sesión.
 - Token de GitHub regenerado con scope mínimo (`repo`).
